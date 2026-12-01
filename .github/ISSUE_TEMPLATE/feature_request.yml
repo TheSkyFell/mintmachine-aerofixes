@@ -1,5 +1,5 @@
 name: Suggestion
-description: An idea or change for Create: Mint & Machine - Aeronautics Fixes
+description: "An idea or change for Create: Mint & Machine - Aeronautics Fixes"
 labels: [enhancement]
 body:
   - type: textarea
