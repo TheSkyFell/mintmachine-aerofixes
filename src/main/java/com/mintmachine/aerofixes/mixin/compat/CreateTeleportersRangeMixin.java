@@ -28,8 +28,7 @@ public abstract class CreateTeleportersRangeMixin {
     @Redirect(method = "execute", remap = false, at = @At(value = "INVOKE",
             target = "Lnet/neoforged/neoforge/common/ModConfigSpec$ConfigValue;get()Ljava/lang/Object;"))
     private static Object mintmachine_aerofixes$shipAwareRange(ModConfigSpec.ConfigValue<?> rangeSetting,
-            LevelAccessor world,
-                    double x, double y, double z) {
+            LevelAccessor world, double x, double y, double z) {
         Object range = rangeSetting.get();
         ItemStack linker = itemFromBlockInventory(world, BlockPos.containing(x, y, z), 0);
         return CreateTeleportersCompat.shipAwareRange(range, world, x, y, z, linker);

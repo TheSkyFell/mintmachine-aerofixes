@@ -13,6 +13,7 @@ import com.mintmachine.aerofixes.TeleportGuard;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.RelativeMovement;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * The teleport guard ({@link TeleportGuard}) on all three ways a player is teleported.
@@ -34,17 +35,17 @@ public abstract class ServerPlayerTeleportMixin {
             return;
         }
         ci.cancel();
-        if (decision.target() != null) {
+        Vec3 target = decision.target();
+        if (target != null) {
             // The new position is in the world, so this call goes straight through
-            self.teleportTo(level, decision.target().x, decision.target().y, decision.target().z, yaw, pitch);
+            self.teleportTo(level, target.x, target.y, target.z, yaw, pitch);
         }
     }
 
     @Inject(method = "teleportTo(Lnet/minecraft/server/level/ServerLevel;DDDLjava/util/Set;FF)Z", at = @At("HEAD"),
             cancellable = true)
     private void mintmachine_aerofixes$guardTeleportToRelative(ServerLevel level, double x, double y, double z,
-            Set<RelativeMovement> relative, float yaw, float pitch,
-            CallbackInfoReturnable<Boolean> cir) {
+            Set<RelativeMovement> relative, float yaw, float pitch, CallbackInfoReturnable<Boolean> cir) {
         // A relative x, y or z is an offset, not a position
         if (relative.contains(RelativeMovement.X) || relative.contains(RelativeMovement.Y)
                 || relative.contains(RelativeMovement.Z)) {
@@ -55,9 +56,9 @@ public abstract class ServerPlayerTeleportMixin {
         if (decision == null) {
             return;
         }
-        cir.setReturnValue(decision.target() != null
-                && self.teleportTo(level, decision.target().x, decision.target().y, decision.target().z, relative, yaw,
-                pitch));
+        Vec3 target = decision.target();
+        cir.setReturnValue(target != null
+                && self.teleportTo(level, target.x, target.y, target.z, relative, yaw, pitch));
     }
 
     @Inject(method = "teleportTo(DDD)V", at = @At("HEAD"), cancellable = true)
@@ -68,8 +69,9 @@ public abstract class ServerPlayerTeleportMixin {
             return;
         }
         ci.cancel();
-        if (decision.target() != null) {
-            self.teleportTo(decision.target().x, decision.target().y, decision.target().z);
+        Vec3 target = decision.target();
+        if (target != null) {
+            self.teleportTo(target.x, target.y, target.z);
         }
     }
 }

@@ -29,8 +29,8 @@ import net.minecraft.world.phys.Vec3;
 public final class DisassemblyCheck {
     private DisassemblyCheck() {}
 
-    public static void check(BlockEntity assembler, ServerSubLevel ship,
-            int disassemblyAngle) throws AssemblyException {
+    public static void check(BlockEntity assembler, ServerSubLevel ship, int disassemblyAngle)
+            throws AssemblyException {
         if (!AeroFixesConfig.disassemblyCheck() || !(assembler.getLevel() instanceof ServerLevel level)) {
             return;
         }

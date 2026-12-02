@@ -25,8 +25,7 @@ public abstract class CreateTeleportersLinkerMixin {
     @Redirect(method = "saveTarget", remap = false, at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/level/BlockGetter;traverseBlocks(Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;Ljava/lang/Object;Ljava/util/function/BiFunction;Ljava/util/function/Function;)Ljava/lang/Object;"))
     private static Object mintmachine_aerofixes$includeShips(Vec3 from, Vec3 to, Object context, BiFunction tester,
-            Function onFail, Entity entity, ItemStack stack, int slot,
-            boolean flag) {
+            Function onFail, Entity entity, ItemStack stack, int slot, boolean flag) {
         Object found = BlockGetter.traverseBlocks(from, to, context, tester, onFail);
         return CreateTeleportersCompat.shipAwareLinkTarget(entity, from, to, found);
     }

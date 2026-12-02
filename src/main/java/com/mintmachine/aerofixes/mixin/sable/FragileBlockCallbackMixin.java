@@ -22,9 +22,7 @@ public abstract class FragileBlockCallbackMixin {
     @Redirect(method = "sable$onCollision", remap = false, at = @At(value = "INVOKE",
             target = "Ldev/ryanhcode/sable/physics/callback/FragileBlockCallback;onHit(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lorg/joml/Vector3d;)Ldev/ryanhcode/sable/api/physics/callback/BlockSubLevelCollisionCallback$CollisionResult;"))
     private BlockSubLevelCollisionCallback.CollisionResult mintmachine_aerofixes$deferHit(FragileBlockCallback self,
-            ServerLevel level,
-                    BlockPos pos, BlockState state,
-                    Vector3d velocity) {
+            ServerLevel level, BlockPos pos, BlockState state, Vector3d velocity) {
         return DeferredCollisions.onHit(self, level, pos, state, velocity);
     }
 }

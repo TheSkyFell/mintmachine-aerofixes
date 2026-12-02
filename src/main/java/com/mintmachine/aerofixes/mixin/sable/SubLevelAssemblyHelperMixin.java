@@ -16,15 +16,13 @@ import net.minecraft.server.level.ServerLevel;
 public abstract class SubLevelAssemblyHelperMixin {
     @Inject(method = "moveBlocks", at = @At("HEAD"), remap = false)
     private static void mintmachine_aerofixes$beginMove(ServerLevel level,
-            SubLevelAssemblyHelper.AssemblyTransform transform,
-                    Iterable<BlockPos> blocks, CallbackInfo ci) {
+            SubLevelAssemblyHelper.AssemblyTransform transform, Iterable<BlockPos> blocks, CallbackInfo ci) {
         AssemblyDropGuard.begin(level, blocks);
     }
 
     @Inject(method = "moveBlocks", at = @At("RETURN"), remap = false)
     private static void mintmachine_aerofixes$endMove(ServerLevel level,
-            SubLevelAssemblyHelper.AssemblyTransform transform,
-                    Iterable<BlockPos> blocks, CallbackInfo ci) {
+            SubLevelAssemblyHelper.AssemblyTransform transform, Iterable<BlockPos> blocks, CallbackInfo ci) {
         AssemblyDropGuard.end();
     }
 }

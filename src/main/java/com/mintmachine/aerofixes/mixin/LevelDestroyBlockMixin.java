@@ -20,8 +20,7 @@ public abstract class LevelDestroyBlockMixin {
     @Inject(method = "destroyBlock(Lnet/minecraft/core/BlockPos;ZLnet/minecraft/world/entity/Entity;I)Z",
             at = @At("HEAD"), cancellable = true)
     private void mintmachine_aerofixes$noDropsWhileMoving(BlockPos pos, boolean dropBlock, Entity entity,
-            int recursionLeft,
-                    CallbackInfoReturnable<Boolean> cir) {
+            int recursionLeft, CallbackInfoReturnable<Boolean> cir) {
         if (!dropBlock) {
             return;
         }

@@ -6,7 +6,6 @@ import dev.ryanhcode.sable.Sable;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -28,12 +27,12 @@ public final class TeleportGuard {
      *         otherwise what to do instead
      */
     public static @Nullable Decision check(ServerPlayer player, ServerLevel level, double x, double y, double z) {
-        if (!AeroFixesConfig.teleportGuard() || !inPlotGrid(level, x, z)) {
+        if (!AeroFixesConfig.teleportGuard() || !PlotGrid.contains(level, x, z)) {
             return null;
         }
 
         Vec3 projected = Sable.HELPER.projectOutOfSubLevel(level, new Vec3(x, y, z));
-        if (!inPlotGrid(level, projected.x, projected.z)) {
+        if (!PlotGrid.contains(level, projected.x, projected.z)) {
             AeroFixes.LOG.debug("[{}] Moved {}'s teleport to {}, {}, {} onto the ship at {}", AeroFixes.MOD_ID,
                     player.getGameProfile().getName(), x, y, z, projected);
             return new Decision(projected);
@@ -46,9 +45,5 @@ public final class TeleportGuard {
                 "message." + AeroFixes.MOD_ID + ".teleport_blocked",
                 "You can't teleport there: that ship isn't loaded."), true);
         return new Decision(null);
-    }
-
-    private static boolean inPlotGrid(ServerLevel level, double x, double z) {
-        return Sable.HELPER.isInPlotGrid(level, Mth.floor(x) >> 4, Mth.floor(z) >> 4);
     }
 }
