@@ -10,7 +10,9 @@ import com.mintmachine.aerofixes.StrandedPlayers;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 
-/** Moves a player saved inside Sable's plot grid to the world spawn as their data is read. See {@link StrandedPlayers}. */
+/**
+ * Moves a player saved inside Sable's plot grid to the world spawn as their data is read. See {@link StrandedPlayers}.
+ */
 @Mixin(ServerPlayer.class)
 public abstract class ServerPlayerRescueMixin {
     @Inject(method = "readAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V", at = @At("TAIL"))

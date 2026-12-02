@@ -27,10 +27,12 @@ import net.minecraft.world.entity.RelativeMovement;
 public abstract class ServerPlayerTeleportMixin {
     @Inject(method = "teleportTo(Lnet/minecraft/server/level/ServerLevel;DDDFF)V", at = @At("HEAD"), cancellable = true)
     private void mintmachine_aerofixes$guardTeleportToLevel(ServerLevel level, double x, double y, double z,
-                                                           float yaw, float pitch, CallbackInfo ci) {
+            float yaw, float pitch, CallbackInfo ci) {
         ServerPlayer self = (ServerPlayer) (Object) this;
         TeleportGuard.Decision decision = TeleportGuard.check(self, level, x, y, z);
-        if (decision == null) return;
+        if (decision == null) {
+            return;
+        }
         ci.cancel();
         if (decision.target() != null) {
             // The new position is in the world, so this call goes straight through
@@ -41,8 +43,8 @@ public abstract class ServerPlayerTeleportMixin {
     @Inject(method = "teleportTo(Lnet/minecraft/server/level/ServerLevel;DDDLjava/util/Set;FF)Z", at = @At("HEAD"),
             cancellable = true)
     private void mintmachine_aerofixes$guardTeleportToRelative(ServerLevel level, double x, double y, double z,
-                                                              Set<RelativeMovement> relative, float yaw, float pitch,
-                                                              CallbackInfoReturnable<Boolean> cir) {
+            Set<RelativeMovement> relative, float yaw, float pitch,
+            CallbackInfoReturnable<Boolean> cir) {
         // A relative x, y or z is an offset, not a position
         if (relative.contains(RelativeMovement.X) || relative.contains(RelativeMovement.Y)
                 || relative.contains(RelativeMovement.Z)) {
@@ -50,16 +52,21 @@ public abstract class ServerPlayerTeleportMixin {
         }
         ServerPlayer self = (ServerPlayer) (Object) this;
         TeleportGuard.Decision decision = TeleportGuard.check(self, level, x, y, z);
-        if (decision == null) return;
+        if (decision == null) {
+            return;
+        }
         cir.setReturnValue(decision.target() != null
-                && self.teleportTo(level, decision.target().x, decision.target().y, decision.target().z, relative, yaw, pitch));
+                && self.teleportTo(level, decision.target().x, decision.target().y, decision.target().z, relative, yaw,
+                pitch));
     }
 
     @Inject(method = "teleportTo(DDD)V", at = @At("HEAD"), cancellable = true)
     private void mintmachine_aerofixes$guardTeleportTo(double x, double y, double z, CallbackInfo ci) {
         ServerPlayer self = (ServerPlayer) (Object) this;
         TeleportGuard.Decision decision = TeleportGuard.check(self, self.serverLevel(), x, y, z);
-        if (decision == null) return;
+        if (decision == null) {
+            return;
+        }
         ci.cancel();
         if (decision.target() != null) {
             self.teleportTo(decision.target().x, decision.target().y, decision.target().z);

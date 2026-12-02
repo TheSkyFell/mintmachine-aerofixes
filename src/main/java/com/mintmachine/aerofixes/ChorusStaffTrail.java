@@ -17,8 +17,12 @@ public final class ChorusStaffTrail {
     static final double MAX_LENGTH = 512;
 
     public static boolean shouldSkip(Vec3 from, Vec3 to) {
-        if (!AeroFixesConfig.chorusStaffTrail()) return false;
-        if (from.distanceToSqr(to) <= MAX_LENGTH * MAX_LENGTH) return false;
+        if (!AeroFixesConfig.chorusStaffTrail()) {
+            return false;
+        }
+        if (from.distanceToSqr(to) <= MAX_LENGTH * MAX_LENGTH) {
+            return false;
+        }
         AeroFixes.LOG.debug("[{}] Skipped a Chorus Staff trail from {} to {}", AeroFixes.MOD_ID, from, to);
         return true;
     }

@@ -26,7 +26,9 @@ public abstract class RelicsChorusStaffMixin {
             "lambda$use$8(Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/util/RandomSource;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;)V"},
             at = @At("HEAD"), cancellable = true, remap = false)
     private static void mintmachine_aerofixes$skipFarTrail(Vec3 from, Vec3 to, RandomSource random, Level level,
-                                                          Player player, ItemStack stack, CallbackInfo ci) {
-        if (ChorusStaffTrail.shouldSkip(from, to)) ci.cancel();
+            Player player, ItemStack stack, CallbackInfo ci) {
+        if (ChorusStaffTrail.shouldSkip(from, to)) {
+            ci.cancel();
+        }
     }
 }

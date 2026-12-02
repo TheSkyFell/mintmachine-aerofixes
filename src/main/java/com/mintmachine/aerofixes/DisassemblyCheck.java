@@ -29,8 +29,11 @@ import net.minecraft.world.phys.Vec3;
 public final class DisassemblyCheck {
     private DisassemblyCheck() {}
 
-    public static void check(BlockEntity assembler, ServerSubLevel ship, int disassemblyAngle) throws AssemblyException {
-        if (!AeroFixesConfig.disassemblyCheck() || !(assembler.getLevel() instanceof ServerLevel level)) return;
+    public static void check(BlockEntity assembler, ServerSubLevel ship,
+            int disassemblyAngle) throws AssemblyException {
+        if (!AeroFixesConfig.disassemblyCheck() || !(assembler.getLevel() instanceof ServerLevel level)) {
+            return;
+        }
 
         BlockPos anchor = assembler.getBlockPos();
         BlockPos goal = BlockPos.containing(Sable.HELPER.projectOutOfSubLevel(level, Vec3.atCenterOf(anchor)));
@@ -44,7 +47,9 @@ public final class DisassemblyCheck {
             for (int y = box.minY(); y <= box.maxY(); y++) {
                 for (int z = box.minZ(); z <= box.maxZ(); z++) {
                     pos.set(x, y, z);
-                    if (level.getBlockState(pos).isAir()) continue;
+                    if (level.getBlockState(pos).isAir()) {
+                        continue;
+                    }
                     BlockPos target = transform.apply(pos.immutable());
                     BlockState there = level.getBlockState(target);
                     if (inTheWay(level, target, there)) {
@@ -59,7 +64,9 @@ public final class DisassemblyCheck {
     }
 
     private static boolean inTheWay(ServerLevel level, BlockPos pos, BlockState state) {
-        if (state.isAir() || state.canBeReplaced()) return false;
+        if (state.isAir() || state.canBeReplaced()) {
+            return false;
+        }
         return state.hasBlockEntity() || !state.getCollisionShape(level, pos).isEmpty();
     }
 }

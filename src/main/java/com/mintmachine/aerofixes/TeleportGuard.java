@@ -28,7 +28,9 @@ public final class TeleportGuard {
      *         otherwise what to do instead
      */
     public static @Nullable Decision check(ServerPlayer player, ServerLevel level, double x, double y, double z) {
-        if (!AeroFixesConfig.teleportGuard() || !inPlotGrid(level, x, z)) return null;
+        if (!AeroFixesConfig.teleportGuard() || !inPlotGrid(level, x, z)) {
+            return null;
+        }
 
         Vec3 projected = Sable.HELPER.projectOutOfSubLevel(level, new Vec3(x, y, z));
         if (!inPlotGrid(level, projected.x, projected.z)) {

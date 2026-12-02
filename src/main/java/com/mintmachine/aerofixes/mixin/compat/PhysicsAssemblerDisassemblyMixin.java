@@ -17,7 +17,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
  * disassembly starts and again just before the blocks are placed, also refuses when blocks are in the way. See
  * {@link DisassemblyCheck}.
  */
-@Mixin(targets = "dev.simulated_team.simulated.content.blocks.physics_assembler.PhysicsAssemblerBlockEntity", remap = false)
+@Mixin(targets = "dev.simulated_team.simulated.content.blocks.physics_assembler.PhysicsAssemblerBlockEntity",
+        remap = false)
 public abstract class PhysicsAssemblerDisassemblyMixin {
     @Shadow(remap = false)
     private int disassemblyAngle;

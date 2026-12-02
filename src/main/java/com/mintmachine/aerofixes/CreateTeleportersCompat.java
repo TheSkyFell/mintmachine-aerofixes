@@ -38,14 +38,19 @@ public final class CreateTeleportersCompat {
      * @return the block on a ship the linker is aimed at if that's nearer than what it found, otherwise {@code found}
      */
     public static Object shipAwareLinkTarget(Entity entity, Vec3 from, Vec3 to, Object found) {
-        if (!AeroFixesConfig.createTeleporters() || !(found instanceof BlockHitResult worldHit)) return found;
+        if (!AeroFixesConfig.createTeleporters() || !(found instanceof BlockHitResult worldHit)) {
+            return found;
+        }
         Level level = entity.level();
-        BlockHitResult hit = level.clip(new ClipContext(from, to, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, entity));
-        if (hit.getType() != HitResult.Type.BLOCK || !inPlotGrid(level, hit.getBlockPos().getX(), hit.getBlockPos().getZ())) {
+        BlockHitResult hit = level.clip(new ClipContext(from, to, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE,
+                entity));
+        if (hit.getType() != HitResult.Type.BLOCK || !inPlotGrid(level, hit.getBlockPos().getX(),
+                hit.getBlockPos().getZ())) {
             return found;
         }
         double toShip = from.distanceToSqr(Sable.HELPER.projectOutOfSubLevel(level, hit.getLocation()));
-        double toWorld = worldHit.getType() == HitResult.Type.MISS ? Double.MAX_VALUE : from.distanceToSqr(worldHit.getLocation());
+        double toWorld = worldHit.getType() == HitResult.Type.MISS ? Double.MAX_VALUE
+                : from.distanceToSqr(worldHit.getLocation());
         return toShip <= toWorld ? hit : found;
     }
 
@@ -57,13 +62,17 @@ public final class CreateTeleportersCompat {
      *
      * @param range the configured range (a Double), as the teleporter read it
      */
-    public static Object shipAwareRange(Object range, LevelAccessor accessor, double x, double y, double z, ItemStack linker) {
-        if (!AeroFixesConfig.createTeleporters() || !(accessor instanceof Level level) || !(range instanceof Number r)) {
+    public static Object shipAwareRange(Object range, LevelAccessor accessor, double x, double y, double z,
+            ItemStack linker) {
+        if (!AeroFixesConfig.createTeleporters() || !(accessor instanceof Level level)
+                || !(range instanceof Number r)) {
             return range;
         }
         CompoundTag tag = linker.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
         double tx = tag.getDouble("xpo"), ty = tag.getDouble("ypo"), tz = tag.getDouble("zpo");
-        if (!inPlotGrid(level, x, z) && !inPlotGrid(level, tx, tz)) return range;
+        if (!inPlotGrid(level, x, z) && !inPlotGrid(level, tx, tz)) {
+            return range;
+        }
 
         double raw = Math.abs(x - tx) + Math.abs(y - ty) + Math.abs(z - tz);
         Vec3 a = Sable.HELPER.projectOutOfSubLevel(level, new Vec3(x, y, z));
@@ -77,7 +86,9 @@ public final class CreateTeleportersCompat {
      * With the fix on it does nothing; switched off, it calls the original by reflection.
      */
     public static void entityLocal(String method, Object subLevel, Entity entity) {
-        if (AeroFixesConfig.createTeleporters()) return;
+        if (AeroFixesConfig.createTeleporters()) {
+            return;
+        }
         try {
             var m = Class.forName("net.createteleporters.integration.SableAeronauticsIntegration")
                     .getDeclaredMethod(method, Object.class, Entity.class);

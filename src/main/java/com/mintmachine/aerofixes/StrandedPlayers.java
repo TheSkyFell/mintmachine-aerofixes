@@ -32,17 +32,24 @@ public final class StrandedPlayers {
 
     /** Called at the end of {@code ServerPlayer.readAdditionalSaveData}, with the tag the player was read from. */
     public static void rescueIfStranded(ServerPlayer player, CompoundTag tag) {
-        if (!AeroFixesConfig.rescueStranded()) return;
+        if (!AeroFixesConfig.rescueStranded()) {
+            return;
+        }
         MinecraftServer server = player.getServer();
-        if (server == null) return;
+        if (server == null) {
+            return;
+        }
         ServerLevel saved = savedLevel(server, tag);
-        if (saved == null || !Sable.HELPER.isInPlotGrid(saved, Mth.floor(player.getX()) >> 4, Mth.floor(player.getZ()) >> 4)) {
+        if (saved == null || !Sable.HELPER.isInPlotGrid(saved, Mth.floor(player.getX()) >> 4,
+                Mth.floor(player.getZ()) >> 4)) {
             return;
         }
 
         ServerLevel overworld = server.overworld();
         BlockPos spawn = overworld.getSharedSpawnPos();
-        AeroFixes.LOG.warn("[{}] {} was saved at {}, {}, {} in {}, inside the ships' storage area; moving them to the world spawn {}",
+        AeroFixes.LOG.warn(
+                "[{}] {} was saved at {}, {}, {} in {}, inside the ships' storage area; moving them to the world "
+                + "spawn {}",
                 AeroFixes.MOD_ID, player.getGameProfile().getName(), player.getX(), player.getY(), player.getZ(),
                 saved.dimension().location(), spawn);
         // PlayerList reads the dimension from this same tag after loading the player
@@ -63,7 +70,9 @@ public final class StrandedPlayers {
 
     private static ServerLevel savedLevel(MinecraftServer server, CompoundTag tag) {
         ResourceLocation id = tag.contains("Dimension") ? ResourceLocation.tryParse(tag.getString("Dimension")) : null;
-        if (id == null) return server.overworld();
+        if (id == null) {
+            return server.overworld();
+        }
         ServerLevel level = server.getLevel(ResourceKey.create(Registries.DIMENSION, id));
         return level != null ? level : server.overworld();
     }

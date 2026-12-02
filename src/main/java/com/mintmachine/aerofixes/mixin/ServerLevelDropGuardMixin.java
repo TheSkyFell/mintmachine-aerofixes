@@ -15,6 +15,8 @@ import net.minecraft.world.entity.Entity;
 public abstract class ServerLevelDropGuardMixin {
     @Inject(method = "addFreshEntity(Lnet/minecraft/world/entity/Entity;)Z", at = @At("HEAD"), cancellable = true)
     private void mintmachine_aerofixes$dropGuard(Entity entity, CallbackInfoReturnable<Boolean> cir) {
-        if (AssemblyDropGuard.shouldDiscard((ServerLevel) (Object) this, entity)) cir.setReturnValue(false);
+        if (AssemblyDropGuard.shouldDiscard((ServerLevel) (Object) this, entity)) {
+            cir.setReturnValue(false);
+        }
     }
 }
