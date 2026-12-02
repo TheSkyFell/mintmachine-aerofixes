@@ -4,7 +4,6 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
-import dev.ryanhcode.sable.Sable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -14,7 +13,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
@@ -32,19 +30,23 @@ public final class StrandedPlayers {
 
     /** Called at the end of {@code ServerPlayer.readAdditionalSaveData}, with the tag the player was read from. */
     public static void rescueIfStranded(ServerPlayer player, CompoundTag tag) {
-        if (!AeroFixesConfig.rescueStranded()) return;
+        if (!AeroFixesConfig.rescueStranded()) {
+            return;
+        }
         MinecraftServer server = player.getServer();
-        if (server == null) return;
+        if (server == null) {
+            return;
+        }
         ServerLevel saved = savedLevel(server, tag);
-        if (saved == null || !Sable.HELPER.isInPlotGrid(saved, Mth.floor(player.getX()) >> 4, Mth.floor(player.getZ()) >> 4)) {
+        if (saved == null || !PlotGrid.contains(saved, player.getX(), player.getZ())) {
             return;
         }
 
         ServerLevel overworld = server.overworld();
         BlockPos spawn = overworld.getSharedSpawnPos();
-        AeroFixes.LOG.warn("[{}] {} was saved at {}, {}, {} in {}, inside the ships' storage area; moving them to the world spawn {}",
-                AeroFixes.MOD_ID, player.getGameProfile().getName(), player.getX(), player.getY(), player.getZ(),
-                saved.dimension().location(), spawn);
+        AeroFixes.LOG.warn("[{}] {} was saved at {}, {}, {} in {}, inside the ships' storage area; moving them to "
+                + "the world spawn {}", AeroFixes.MOD_ID, player.getGameProfile().getName(), player.getX(),
+                player.getY(), player.getZ(), saved.dimension().location(), spawn);
         // PlayerList reads the dimension from this same tag after loading the player
         tag.putString("Dimension", Level.OVERWORLD.location().toString());
         player.setPos(spawn.getX() + 0.5, spawn.getY(), spawn.getZ() + 0.5);
@@ -63,7 +65,9 @@ public final class StrandedPlayers {
 
     private static ServerLevel savedLevel(MinecraftServer server, CompoundTag tag) {
         ResourceLocation id = tag.contains("Dimension") ? ResourceLocation.tryParse(tag.getString("Dimension")) : null;
-        if (id == null) return server.overworld();
+        if (id == null) {
+            return server.overworld();
+        }
         ServerLevel level = server.getLevel(ResourceKey.create(Registries.DIMENSION, id));
         return level != null ? level : server.overworld();
     }

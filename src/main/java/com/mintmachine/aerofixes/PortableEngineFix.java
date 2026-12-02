@@ -16,7 +16,8 @@ import net.minecraft.world.level.block.state.BlockState;
 public final class PortableEngineFix {
     private PortableEngineFix() {}
 
-    public static boolean setBlockIfStillThere(BlockEntity engine, Level level, BlockPos pos, BlockState state, int flags) {
+    public static boolean setBlockIfStillThere(BlockEntity engine, Level level, BlockPos pos, BlockState state,
+            int flags) {
         if (AeroFixesConfig.portableEngine()
                 && (engine.isRemoved() || level.getBlockState(pos).getBlock() != state.getBlock())) {
             AeroFixes.LOG.debug("[{}] Kept a broken Portable Engine at {} from being put back", AeroFixes.MOD_ID, pos);

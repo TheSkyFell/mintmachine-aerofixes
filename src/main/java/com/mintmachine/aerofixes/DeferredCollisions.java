@@ -26,14 +26,18 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 public final class DeferredCollisions {
     private DeferredCollisions() {}
 
-    private record Hit(FragileBlockCallback callback, ServerLevel level, BlockPos pos, BlockState state, Vector3d velocity) {}
+    private record Hit(FragileBlockCallback callback, ServerLevel level, BlockPos pos, BlockState state,
+            Vector3d velocity) {}
 
     private record Key(ServerLevel level, long pos) {}
 
     private static final Map<Key, Hit> QUEUE = new LinkedHashMap<>();
 
-    public static CollisionResult onHit(FragileBlockCallback callback, ServerLevel level, BlockPos pos, BlockState state, Vector3d velocity) {
-        if (!AeroFixesConfig.deferredCollisions()) return callback.onHit(level, pos, state, velocity);
+    public static CollisionResult onHit(FragileBlockCallback callback, ServerLevel level, BlockPos pos,
+            BlockState state, Vector3d velocity) {
+        if (!AeroFixesConfig.deferredCollisions()) {
+            return callback.onHit(level, pos, state, velocity);
+        }
         BlockPos at = pos.immutable();
         synchronized (QUEUE) {
             QUEUE.putIfAbsent(new Key(level, at.asLong()), new Hit(callback, level, at, state, new Vector3d(velocity)));
@@ -44,16 +48,21 @@ public final class DeferredCollisions {
     public static void onServerTick(ServerTickEvent.Post event) {
         Hit[] hits;
         synchronized (QUEUE) {
-            if (QUEUE.isEmpty() || SubLevelPhysicsSystem.IN_PHYSICS_STEP) return;
+            if (QUEUE.isEmpty() || SubLevelPhysicsSystem.IN_PHYSICS_STEP) {
+                return;
+            }
             hits = QUEUE.values().toArray(new Hit[0]);
             QUEUE.clear();
         }
         for (Hit hit : hits) {
             try {
-                if (!hit.level().isLoaded(hit.pos()) || hit.level().getBlockState(hit.pos()) != hit.state()) continue;
+                if (!hit.level().isLoaded(hit.pos()) || hit.level().getBlockState(hit.pos()) != hit.state()) {
+                    continue;
+                }
                 hit.callback().onHit(hit.level(), hit.pos(), hit.state(), hit.velocity());
             } catch (RuntimeException e) {
-                AeroFixes.LOG.warn("[{}] A ship's collision with {} at {} failed", AeroFixes.MOD_ID, hit.state(), hit.pos(), e);
+                AeroFixes.LOG.warn("[{}] A ship's collision with {} at {} failed", AeroFixes.MOD_ID, hit.state(),
+                        hit.pos(), e);
             }
         }
     }

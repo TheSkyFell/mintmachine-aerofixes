@@ -20,42 +20,51 @@ final class AeroFixesConfig {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
         b.push("ships");
         DROP_GUARD = b.comment(
-                        "Building or taking apart a ship doesn't drop the contents of its blocks (Item Drains, Table Cloths, engines' fuel, ...)",
+                        "Building or taking apart a ship doesn't drop the contents of its blocks (Item Drains, Table "
+                                + "Cloths, engines' fuel, ...)",
                         "at their old places, which duplicated them")
                 .define("dropGuard", true);
         DEFERRED_COLLISIONS = b.comment(
-                        "A ship that smashes leaves, crops, melons, ice or TNT breaks them after the physics step instead of during it,",
+                        "A ship that smashes leaves, crops, melons, ice or TNT breaks them after the physics step "
+                                + "instead of during it,",
                         "which froze the server")
                 .define("deferredCollisions", true);
         DISASSEMBLY_CHECK = b.comment(
-                        "The Physics Assembler refuses to take a ship apart where blocks with a collision shape or a block entity",
+                        "The Physics Assembler refuses to take a ship apart where blocks with a collision shape or a "
+                                + "block entity",
                         "(chests, machines, walls, End portals) are in the way, instead of overwriting them")
                 .define("disassemblyCheck", true);
         PORTABLE_ENGINE = b.comment(
-                        "A Portable Engine broken for turning against its network stays broken (it used to put itself back after dropping,",
+                        "A Portable Engine broken for turning against its network stays broken (it used to put itself "
+                                + "back after dropping,",
                         "which duplicated it)")
                 .define("portableEngine", true);
         b.pop();
         b.push("teleports");
         TELEPORT_GUARD = b.comment(
-                        "Teleports aimed at a block on a ship (Relics' Chorus Staff, for example) land on the ship instead of in the void,",
+                        "Teleports aimed at a block on a ship (Relics' Chorus Staff, for example) land on the ship "
+                                + "instead of in the void,",
                         "and a teleport to a ship that isn't loaded doesn't happen at all")
                 .define("guard", true);
         RESCUE_STRANDED = b.comment(
-                        "A player saved inside the ships' storage area (about 20 million blocks out) is moved to the world spawn when they join.",
+                        "A player saved inside the ships' storage area (about 20 million blocks out) is moved to the "
+                                + "world spawn when they join.",
                         "Loading a player there makes the server generate terrain out there, which crashes it")
                 .define("rescueStranded", true);
         b.pop();
         b.push("relics");
         CHORUS_STAFF_TRAIL = b.comment(
-                        "Skip the Chorus Staff's particle trail when its ends are more than 512 blocks apart. Aimed at a ship, the trail",
+                        "Skip the Chorus Staff's particle trail when its ends are more than 512 blocks apart. Aimed at "
+                                + "a ship, the trail",
                         "ran to the ship's stored position about 20 million blocks away and froze the server")
                 .define("chorusStaffTrail", true);
         b.pop();
         b.push("createTeleporters");
         CREATE_TELEPORTERS = b.comment(
-                        "The Quantum Linker can be aimed at a block on a ship, and an entity teleporter's range counts world distance",
-                        "when the teleporter or its target is on a ship (it used to see ships as 20 million blocks away)")
+                        "The Quantum Linker can be aimed at a block on a ship, and an entity teleporter's range counts "
+                                + "world distance",
+                        "when the teleporter or its target is on a ship (it used to see ships as 20 million blocks "
+                                + "away)")
                 .define("shipLinks", true);
         b.pop();
         SPEC = b.build();
